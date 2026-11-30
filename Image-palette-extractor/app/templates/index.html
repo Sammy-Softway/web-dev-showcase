@@ -1,10 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-</body>
-</html>
+{% block content %}
+<section class="card upload-section">
+    <form method="POST" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.image_file.label(class="form-label") }}
+            {{ form.image_file(class="form-input", accept=".jpg,.jpeg,.png,.webp") }}
+            {% for error in form.image_file.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <div class="form-group">
+            {{ form.image_url.label(class="form-label") }}
+            {{ form.image_url(class="form-input") }}
+            {% for error in form.image_url.errors %}
+                <span class="field-error">{{ error }}</span>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class="btn-primary") }}
+    </form>
+</section>
+
+{% if colors %}
+<section class="results-section">
+    {% if image_preview %}
+    <div class="card preview-card">
+        <h2>Analyzed Image</h2>
+        <img src="{{ image_preview }}" alt="Uploaded image preview" class="preview-image">
+    </div>
+    {% endif %}
+
+    <div class="card palette-card">
+        <h2>Dominant HEX Palette <small>(Click any swatch to copy)</small></h2>
+        <div class="swatch-grid">
+            {% for hex_code in colors %}
+            <button
+                type="button"
+                class="swatch-item"
+                data-hex="{{ hex_code }}"
+                aria-label="Copy color {{ hex_code }}"
+            >
+                <span class="swatch-color" style="background-color: {{ hex_code }};"></span>
+                <span class="swatch-label">{{ hex_code }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
