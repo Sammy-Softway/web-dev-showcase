@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from pathlib import Path
 
 from app.services.image_loader import MAX_FILE_SIZE_BYTES
+from app.routes import main_bp
 
 
 def create_app() -> Flask:
@@ -19,5 +20,6 @@ def create_app() -> Flask:
 
     app.config["DEBUG"] = os.getenv("FLASK_DEBUG", "False").lower() == "true"
     app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_SIZE_BYTES
+    app.register_blueprint(main_bp)
 
     return app
