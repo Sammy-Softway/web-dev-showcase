@@ -40,6 +40,16 @@ __pycache__/
 # Databases & Local App Storage
 *.db
 *.db-journal
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.csv
+*.xlsx
+*.xls
+*.tsv
+*.parquet
+*.log
 
 # Python Virtual Environments
 .env
