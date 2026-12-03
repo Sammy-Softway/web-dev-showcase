@@ -10,16 +10,16 @@ class AddCafeForm(FlaskForm):
     location = StringField('Location', validators=[DataRequired(), Length(min=4, max=250)])
     has_sockets = RadioField('Has Sockets?', choices=[('True', 'Yes'), ('False', 'No')],
                              coerce=lambda x: x == "True",
-                              validators=[InputRequired(message="Please select a valid option.")])
+                             validators=[InputRequired(message="Please select a valid option.")])
     has_toilet = RadioField('Has Toilet?', choices=[('True', 'Yes'), ('False', 'No')],
-                             coerce=lambda x: x == "True",
-                              validators=[InputRequired(message="Please select a valid option.")])
+                            coerce=lambda x: x == "True",
+                            validators=[InputRequired(message="Please select a valid option.")])
     has_wifi = RadioField('Has Wifi?', choices=[('True', 'Yes'), ('False', 'No')],
-                             coerce=lambda x: x == "True",
-                              validators=[InputRequired(message="Please select a valid option.")])
+                          coerce=lambda x: x == "True",
+                          validators=[InputRequired(message="Please select a valid option.")])
     can_take_calls = RadioField('Can Take Calls?', choices=[('True', 'Yes'), ('False', 'No')],
-                             coerce=lambda x: x == "True",
-                              validators=[InputRequired(message="Please select a valid option.")])
+                                coerce=lambda x: x == "True",
+                                validators=[InputRequired(message="Please select a valid option.")])
     seats = StringField('Range of Seats Available', validators=[Optional(), Length(min=1, max=20)])
     coffee_price = StringField('Coffee Price', validators=[Optional(), Length(min=1, max=20)])
     submit = SubmitField('Add')

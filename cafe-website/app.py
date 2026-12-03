@@ -1,14 +1,13 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, render_template, request,flash, redirect, url_for
+from flask import Flask, render_template, request, flash, redirect, url_for
 from sqlalchemy.exc import IntegrityError
 from flask_bootstrap import Bootstrap5
 from flask_wtf.csrf import CSRFProtect
 
 from forms import AddCafeForm
 from models import db, Cafe
-
 
 # --- Configuration & Secrets ---
 load_dotenv()
@@ -21,6 +20,8 @@ app.config["SECRET_KEY"] = TOP_SECRET_KEY
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///cafes.db"
 
 db.init_app(app)
+with app.app_context():
+    db.create_all()
 bootstrap = Bootstrap5(app)
 csrf = CSRFProtect(app)
 
@@ -57,6 +58,7 @@ def home():
                            has_toilet=has_toilet,
                            has_wifi=has_wifi)
 
+
 @app.route("/add_cafe", methods=["GET", "POST"])
 def add_cafe():
     form = AddCafeForm()
@@ -91,6 +93,7 @@ def add_cafe():
 
     return render_template("add_cafe.html", form=form)
 
+
 @app.route("/delete_cafe/<int:cafe_id>", methods=["POST"])
 def delete_cafe(cafe_id):
     target_cafe = db.get_or_404(Cafe, cafe_id)
@@ -100,6 +103,7 @@ def delete_cafe(cafe_id):
     flash(f"{target_cafe.name} deleted.", category="info")
 
     return redirect(url_for("home"))
+
 
 if __name__ == "__main__":
     app.run(debug=DEBUG_MODE)
